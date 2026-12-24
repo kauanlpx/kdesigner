@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KDesigner — Estúdio Multimídia Profissional com IA</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app" class="platform-shell">
+    <!-- Left App Navigation Rail -->
+    <nav class="app-rail" aria-label="Navegação Principal">
+      <div class="rail-brand" title="KDesigner AI Studio">K</div>
+      <button class="rail-btn active" data-view="dashboard" type="button" title="Dashboard & Projetos">
+        <span class="rail-icon">⌂</span>
+        <span class="rail-label">Início</span>
+      </button>
+      <button class="rail-btn" data-view="studio" type="button" title="Estúdio de Imagem & Design">
+        <span class="rail-icon">✦</span>
+        <span class="rail-label">Imagem</span>
+      </button>
+      <button class="rail-btn" data-view="video" type="button" title="Estúdio de Vídeo & Timeline">
+        <span class="rail-icon">▶</span>
+        <span class="rail-label">Vídeo</span>
+      </button>
+      <button class="rail-btn" data-view="assets" type="button" title="Biblioteca de Ativos">
+        <span class="rail-icon">◫</span>
+        <span class="rail-label">Ativos</span>
+      </button>
+      <div class="rail-spacer"></div>
+      <button class="rail-btn" data-view="providers" type="button" title="Provedores & Consumo">
+        <span class="rail-icon">⚙</span>
+        <span class="rail-label">IA & APIs</span>
+      </button>
+    </nav>
+
+    <!-- Main Application Column -->
+    <div class="app-main">
+      <!-- Unified Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="brand-text">
+            <strong>KDesigner</strong>
+            <span>AI Multimedia Studio</span>
+          </div>
+          <div class="divider-v"></div>
+          <input
+            id="projectNameInput"
+            class="title-input"
+            type="text"
+            value="Novo Projeto"
+            aria-label="Nome do projeto"
+            maxlength="100"
+          />
+          <select id="formatSelect" class="select-compact" aria-label="Formato">
+            <option value="card_square">1:1 Card (1080×1080)</option>
+            <option value="post_portrait">4:5 Post (1080×1350)</option>
+            <option value="story_vertical">9:16 Story (1080×1920)</option>
+            <option value="banner_wide">16:9 Banner (1920×1080)</option>
+          </select>
+        </div>
+
+        <div class="topbar-right">
+          <button id="providerStatusPill" class="bridge-pill" type="button" data-goto-view="providers">
+            <span class="status-dot" id="bridgeDot"></span>
+            <span id="bridgeLabel">Verificando IA...</span>
+          </button>
+          <button id="exportSvgBtn" class="btn-secondary hidden-on-dash" type="button">SVG</button>
+          <button id="exportPngBtn" class="btn-primary hidden-on-dash" type="button">Exportar PNG</button>
+          <button id="authMenuBtn" class="btn-ghost" type="button">Conta</button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: DASHBOARD -->
+      <main id="view-dashboard" class="view-pane active">
+        <div class="dash-scroll">
+          <section class="hero-card">
+            <div class="hero-kicker">DIRETOR DE ARTE • FOTOGRAFIA • EDIÇÃO • VÍDEO</div>
+            <h1>O que vamos criar com nível profissional hoje?</h1>
+            <p class="hero-subtitle">
+              Descreva sua ideia em linguagem natural. Nosso <strong>Agente Diretor Criativo</strong> elabora a estratégia visual, direção fotográfica, iluminação e aciona o provedor real de IA conectado.
+            </p>
+
+            <div class="hero-composer">
+              <textarea
+                id="dashPromptInput"
+                class="hero-textarea"
+                rows="3"
+                placeholder="Ex: Crie um card de futebol extremamente realista, com um jogador em destaque, estádio lotado ao fundo, iluminação cinematográfica, partículas no ambiente e acabamento de campanha publicitária."
+              ></textarea>
+              <div class="hero-controls">
+                <select id="dashCategorySelect" class="input-field" aria-label="Categoria"></select>
+                <select id="dashAestheticSelect" class="input-field" aria-label="Estética">
+                  <option value="">Estética Automática</option>
+                  <option value="sport_epic">Esportiva Épica</option>
+                  <option value="cinematic">Cinematográfica</option>
+                  <option value="commercial">Publicitária Comercial</option>
+                  <option value="minimalist">Minimalista Sofisticada</option>
+                  <option value="editorial">Editorial / Revista</option>
+                  <option value="luxury">Luxo Premium</option>
+                  <option value="futuristic">Futurista</option>
+                </select>
+                <select id="dashFormatSelect" class="input-field" aria-label="Formato">
+                  <option value="card_square">Card 1:1 (1080×1080)</option>
+                  <option value="post_portrait">Post 4:5 (1080×1350)</option>
+                  <option value="story_vertical">Story 9:16 (1080×1920)</option>
+                  <option value="banner_wide">Banner 16:9 (1920×1080)</option>
+                </select>
+                <select id="dashProviderSelect" class="input-field" aria-label="Provedor de IA">
+                  <option value="auto">Roteador Inteligente (Auto)</option>
+                  <option value="antigravity-agent">Antigravity (Nano Banana)</option>
+                  <option value="google-imagen">Google Imagen 3</option>
+                  <option value="openai-image">OpenAI GPT-Image-1</option>
+                </select>
+                <button id="dashCreateBtn" class="btn-generate-inline" type="button">✦ Criar com IA</button>
+              </div>
+              <div class="hero-examples">
+                <span class="muted-text">Briefings rápidos:</span>
+                <button class="preset-chip" data-example="pizza" type="button">Pizzaria Aruanã (Moderna)</button>
+                <button class="preset-chip" data-example="sports" type="button">Card Futebol Cinematográfico</button>
+                <button class="preset-chip" data-example="product" type="button">Foto de Produto Luxo</button>
+                <button class="preset-chip" data-example="corporate" type="button">Banner Corporativo Minimalista</button>
+                <button class="preset-chip" data-example="video" type="button">Vídeo Publicitário 15s</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="dash-section">
+            <div class="section-header">
+              <h2>Status Real dos Provedores de IA</h2>
+              <button class="btn-mini" data-goto-view="providers" type="button">Gerenciar & Consumo</button>
+            </div>
+            <div id="dashProviderStrip" class="provider-strip"></div>
+          </section>
+
+          <section class="dash-section">
+            <div class="section-header">
+              <h2>Projetos Recentes</h2>
+              <div class="row-gap">
+                <button id="newImageProjectBtn" class="btn-secondary" type="button">+ Projeto Imagem</button>
+                <button id="newVideoProjectBtn" class="btn-secondary" type="button">+ Projeto Vídeo</button>
+              </div>
+            </div>
+            <div id="projectsGrid" class="projects-grid"></div>
+          </section>
+        </div>
+      </main>
+
+      <!-- VIEW 2: IMAGE & DESIGN STUDIO -->
+      <main id="view-studio" class="view-pane">
+        <div class="studio-workspace">
+          <!-- Left Studio Panel -->
+          <aside class="sidebar-left">
+            <nav class="tab-bar" role="tablist">
+              <button class="tab-btn active" data-tab="director" role="tab">✦ Diretor IA</button>
+              <button class="tab-btn" data-tab="layers" role="tab">Camadas</button>
+              <button class="tab-btn" data-tab="versions" role="tab">Versões</button>
+            </nav>
+
+            <!-- Director Agent Chat & Prompting -->
+            <section id="tab-director" class="tab-panel active">
+              <div id="directorMessages" class="director-thread"></div>
+
+              <div class="panel-section composer-dock">
+                <div class="row-between">
+                  <label class="field-label" for="studioPromptInput">Comando para o Agente Diretor</label>
+                  <button id="uploadBaseImageBtn" class="btn-mini" type="button">Enviar Foto</button>
+                  <input id="baseImageUploadInput" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+                </div>
+
+                <div id="sourceAssetBanner" class="context-banner hidden">
+                  <span id="sourceAssetLabel">Editando imagem</span>
+                  <button id="clearSourceAssetBtn" class="btn-mini" type="button">✕</button>
+                </div>
+
+                <textarea
+                  id="studioPromptInput"
+                  class="prompt-box"
+                  rows="3"
+                  placeholder="Ex: Deixe o jogador maior, escureça o estádio e adicione iluminação roxa atrás dele..."
+                ></textarea>
+
+                <div class="grid-2">
+                  <select id="studioCategorySelect" class="input-field" aria-label="Categoria"></select>
+                  <select id="studioAestheticSelect" class="input-field" aria-label="Estética">
+                    <option value="">Auto</option>
+                    <option value="sport_epic">Esportiva Épica</option>
+                    <option value="cinematic">Cinematográfica</option>
+                    <option value="commercial">Comercial</option>
+                    <option value="minimalist">Minimalista</option>
+                    <option value="editorial">Editorial</option>
+                    <option value="luxury">Luxo</option>
+                    <option value="futuristic">Futurista</option>
+                  </select>
+                </div>
+
+                <div class="grid-2">
+                  <select id="studioProviderSelect" class="input-field" aria-label="Provedor">
+                    <option value="auto">Auto (Real)</option>
+                    <option value="antigravity-agent">Antigravity</option>
+                    <option value="google-imagen">Imagen 3</option>
+                    <option value="openai-image">GPT-Image-1</option>
+                  </select>
+                  <button id="toggleMaskBtn" class="btn-secondary" type="button">🖌 Máscara</button>
+                </div>
+
+                <div id="maskControls" class="mask-toolbar hidden">
+                  <label class="field-label" for="maskBrushSize">Pincel</label>
+                  <input id="maskBrushSize" type="range" min="10" max="120" value="44" />
+                  <button id="clearMaskBtn" class="btn-mini" type="button">Limpar</button>
+                </div>
+
+                <button id="studioGenerateBtn" class="btn-generate" type="button">
+                  ✦ Executar com Diretor Criativo
+                </button>
+              </div>
+            </section>
+
+            <!-- Layers Panel -->
+            <section id="tab-layers" class="tab-panel">
+              <div class="panel-section">
+                <div class="add-layer-grid">
+                  <button class="btn-mini" data-add-layer="text" type="button">+ Texto</button>
+                  <button class="btn-mini" data-add-layer="badge" type="button">+ Badge</button>
+                  <button class="btn-mini" data-add-layer="cta" type="button">+ Botão</button>
+                  <button class="btn-mini" data-add-layer="shape" type="button">+ Forma</button>
+                  <button class="btn-mini" data-add-layer="image" type="button">+ Imagem</button>
+                  <button id="saveVersionBtn" class="btn-mini" type="button">💾 Salvar</button>
+                </div>
+                <input id="layerImageUploadInput" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+              </div>
+              <ul id="layersList" class="layers-list"></ul>
+            </section>
+
+            <!-- Versions Panel -->
+            <section id="tab-versions" class="tab-panel">
+              <div class="panel-section">
+                <div class="section-header">
+                  <span>Histórico de Versões</span>
+                  <span id="versionMeta" class="muted-text">v0</span>
+                </div>
+                <ul id="versionsList" class="compact-list"></ul>
+              </div>
+            </section>
+          </aside>
+
+          <!-- Center Interactive Artboard -->
+          <section class="canvas-stage" id="canvasStage">
+            <div class="canvas-toolbar">
+              <button id="undoBtn" class="btn-icon" title="Desfazer (Ctrl+Z)" disabled>↶</button>
+              <button id="redoBtn" class="btn-icon" title="Refazer (Ctrl+Y)" disabled>↷</button>
+              <div class="divider-v"></div>
+              <button id="zoomOutBtn" class="btn-icon" title="Diminuir zoom">−</button>
+              <span id="zoomBadge" class="zoom-badge">100%</span>
+              <button id="zoomInBtn" class="btn-icon" title="Aumentar zoom">+</button>
+              <div class="divider-v"></div>
+              <button id="removeBgActionBtn" class="btn-mini" type="button">Remover Fundo</button>
+            </div>
+
+            <div class="artboard-wrapper" id="artboardWrapper">
+              <canvas id="studioCanvas" width="1080" height="1080"></canvas>
+              <canvas id="maskCanvas" width="1080" height="1080" class="mask-canvas hidden"></canvas>
+
+              <div id="emptyCanvasState" class="empty-canvas">
+                <div class="empty-icon">✦</div>
+                <h3>Pronto para criação profissional</h3>
+                <p>Descreva sua arte no painel <strong>Diretor IA</strong> ou envie uma foto para edição inteligente. Nenhuma imagem genérica ou simulação é exibida no lugar da IA real.</p>
+              </div>
+
+              <div id="jobOverlay" class="job-overlay hidden">
+                <div class="ai-shimmer-card">
+                  <div class="ai-dot-matrix"></div>
+                  <span id="shimmerPhaseLabel" class="ai-shimmer-phase">Fazendo um esboço</span>
+                  <div class="ai-shimmer-sub">
+                    <strong id="jobOverlayTitle">Agente Diretor está produzindo...</strong><br />
+                    <span id="jobOverlayDesc">Compondo direção fotográfica, iluminação e tipografia.</span>
+                  </div>
+                  <span id="shimmerPctPill" class="ai-shimmer-pct">12%</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right Properties & Color Grading Inspector -->
+          <aside class="sidebar-right">
+            <div class="inspector-header">
+              <strong>Inspetor Profissional</strong>
+              <span id="selectedLayerTag" class="tag-pill">Cor & Fundo</span>
+            </div>
+
+            <div id="layerInspector" class="inspector-body hidden">
+              <div class="field-group" id="propTextGroup">
+                <label class="field-label" for="propText">Conteúdo</label>
+                <textarea id="propText" class="input-field" rows="2"></textarea>
+              </div>
+              <div class="grid-2" id="propTypographyGroup">
+                <div>
+                  <label class="field-label" for="propFontSize">Fonte (px)</label>
+                  <input id="propFontSize" class="input-field" type="number" min="12" max="260" />
+                </div>
+                <div>
+                  <label class="field-label" for="propAlign">Alinhamento</label>
+                  <select id="propAlign" class="input-field">
+                    <option value="left">Esquerda</option>
+                    <option value="center">Centro</option>
+                    <option value="right">Direita</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <label class="field-label" for="propPrimaryColor">Cor Principal</label>
+                  <input id="propPrimaryColor" class="color-input" type="color" />
+                </div>
+                <div>
+                  <label class="field-label" for="propSecondaryColor">Secundária</label>
+                  <input id="propSecondaryColor" class="color-input" type="color" />
+                </div>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <label class="field-label" for="propX">Posição X</label>
+                  <input id="propX" class="input-field" type="number" />
+                </div>
+                <div>
+                  <label class="field-label" for="propY">Posição Y</label>
+                  <input id="propY" class="input-field" type="number" />
+                </div>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <label class="field-label" for="propW">Largura</label>
+                  <input id="propW" class="input-field" type="number" min="16" />
+                </div>
+                <div>
+                  <label class="field-label" for="propH">Altura</label>
+                  <input id="propH" class="input-field" type="number" min="16" />
+                </div>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <label class="field-label" for="propOpacity">Opacidade</label>
+                  <input id="propOpacity" class="input-field" type="range" min="0" max="1" step="0.05" />
+                </div>
+                <div>
+                  <label class="field-label" for="propRadius">Borda (px)</label>
+                  <input id="propRadius" class="input-field" type="number" min="0" max="500" />
+                </div>
+              </div>
+              <div class="inspector-actions">
+                <button id="deleteLayerBtn" class="btn-danger" type="button">Excluir</button>
+                <button id="deselectLayerBtn" class="btn-secondary" type="button">Cor & Fundo</button>
+              </div>
+            </div>
+
+            <div id="colorGradingInspector" class="inspector-body">
+              <div class="field-group">
+                <label class="field-label">Color Grading & Ajustes Globais</label>
+                <div class="slider-row"><span>Brilho</span><input id="fltBrightness" type="range" min="50" max="180" value="100" /></div>
+                <div class="slider-row"><span>Contraste</span><input id="fltContrast" type="range" min="50" max="180" value="100" /></div>
+                <div class="slider-row"><span>Saturação</span><input id="fltSaturate" type="range" min="0" max="200" value="100" /></div>
+                <div class="slider-row"><span>Tom Quente</span><input id="fltSepia" type="range" min="0" max="100" value="0" /></div>
+                <div class="slider-row"><span>Desfoque</span><input id="fltBlur" type="range" min="0" max="12" value="0" /></div>
+                <div class="slider-row"><span>Vinheta</span><input id="fltVignette" type="range" min="0" max="100" value="0" /></div>
+                <button id="resetFiltersBtn" class="btn-mini" type="button">Resetar Ajustes</button>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">Fundo do Canvas</label>
+                <div class="grid-2">
+                  <input id="bgColorStart" class="color-input" type="color" value="#05070b" aria-label="Cor inicial" />
+                  <input id="bgColorEnd" class="color-input" type="color" value="#0f172a" aria-label="Cor final" />
+                </div>
+              </div>
+              <p class="hint-box">
+                Clique e arraste elementos ou alças de canto no canvas. Ative <strong>🖌 Máscara</strong> para pintar a região exata de uma edição localizada por IA.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <!-- VIEW 3: VIDEO STUDIO & 2D ANIMATED AD PLAYER -->
+      <main id="view-video" class="view-pane">
+        <div class="video-layout">
+          <div class="video-main-grid">
+            <!-- Left: Video AI Briefing & Conversational Refinement -->
+            <section class="panel-section video-side-col">
+              <div class="section-header">
+                <h2>Anúncio 2D &amp; Diretor IA</h2>
+                <span id="videoProviderBadge" class="tag-pill pending">Verificando Voz</span>
+              </div>
+              <textarea
+                id="videoPromptInput"
+                class="prompt-box"
+                rows="3"
+                placeholder="Ex: Crie um anúncio em vídeo 2D animado de 15 segundos para minha hamburgueria com 20% OFF, cores laranja e preto e voz feminina..."
+              ></textarea>
+              <div class="grid-2">
+                <select id="videoDurationSelect" class="input-field" aria-label="Duração">
+                  <option value="10">10 segundos</option>
+                  <option value="15" selected>15 segundos</option>
+                  <option value="20">20 segundos</option>
+                  <option value="30">30 segundos</option>
+                </select>
+                <select id="videoAspectSelect" class="input-field" aria-label="Proporção">
+                  <option value="16:9">16:9 (Landscape)</option>
+                  <option value="9:16">9:16 (Reels/Shorts)</option>
+                  <option value="1:1">1:1 (Feed)</option>
+                </select>
+              </div>
+              <div class="grid-2">
+                <select id="videoVoiceSelect" class="input-field" aria-label="Voz da Narração">
+                  <option value="neural:pt-BR-ThalitaMultilingualNeural">Thalita (Neural Fem.)</option>
+                  <option value="neural:pt-BR-FranciscaNeural">Francisca (Suave Fem.)</option>
+                  <option value="neural:pt-BR-AntonioNeural">Antonio (Neural Masc.)</option>
+                  <option value="elevenlabs:default">ElevenLabs Premium (requer chave .env)</option>
+                </select>
+                <button id="createAnimatedAdBtn" class="btn-generate-inline" type="button">✦ Criar Vídeo 2D</button>
+              </div>
+
+              <div class="divider-h"></div>
+
+              <div class="section-header">
+                <h2>Alterar / Melhorar Anúncio</h2>
+              </div>
+              <div id="videoDirectorThread" class="director-thread video-thread"></div>
+              <div class="refine-row">
+                <input
+                  id="videoRefineInput"
+                  class="input-field"
+                  type="text"
+                  placeholder="Ex: Muda pra vermelho, voz masculina, cena 1 &quot;OFERTA HOJE&quot;..."
+                />
+                <button id="videoRefineBtn" class="btn-primary" type="button">Alterar</button>
+              </div>
+            </section>
+
+            <!-- Center: Live 60fps 2D Motion Preview Player -->
+            <section class="panel-section video-stage-col">
+              <div id="videoScenesStatusBar" class="video-scene-progress-strip hidden"></div>
+              <div class="video-canvas-wrap">
+                <canvas id="videoPreviewCanvas" width="1280" height="720"></canvas>
+                <div id="videoBusyOverlay" class="job-overlay hidden">
+                  <div class="ai-shimmer-card">
+                    <div class="ai-dot-matrix"></div>
+                    <span id="videoShimmerPhase" class="ai-shimmer-phase">Produzindo anúncio cinematográfico</span>
+                    <div class="ai-shimmer-sub">
+                      <strong id="videoBusyTitle">Criando anúncio com cenas reais + voz...</strong><br />
+                      <span id="videoBusyDesc">Coreografando cenas fotorrealistas e gravando narrações PT-BR reais.</span>
+                    </div>
+                    <span id="videoShimmerPct" class="ai-shimmer-pct">18%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="video-transport">
+                <button id="videoPlayBtn" class="btn-primary" type="button">▶ Play</button>
+                <button id="videoRestartBtn" class="btn-icon" type="button" title="Reiniciar">⏮</button>
+                <input id="videoScrubber" class="video-scrubber" type="range" min="0" max="15" step="0.05" value="0" aria-label="Linha do tempo" />
+                <span id="videoTimeLabel" class="zoom-badge">00:00.0 / 00:15.0</span>
+                <button id="videoExportWebmBtn" class="btn-secondary" type="button">⬇ Exportar Vídeo (.webm)</button>
+              </div>
+
+              <div class="video-audio-bar">
+                <label class="inline-slider">Voz <input id="voiceVolumeSlider" type="range" min="0" max="1" step="0.05" value="1" /></label>
+                <label class="inline-slider">Trilha <input id="musicVolumeSlider" type="range" min="0" max="0.6" step="0.02" value="0.18" /></label>
+                <button id="videoGenVisualsBtn" class="btn-mini" type="button">✨ Gerar Cenas Reais IA</button>
+                <button id="generateScriptBtn" class="btn-mini" type="button">Só Roteiro</button>
+                <button id="videoGenClipBtn" class="btn-mini" type="button">Clipe Veo</button>
+                <button id="videoRenderBtn" class="btn-mini" type="button">MP4 FFmpeg</button>
+                <button id="saveTimelineBtn" class="btn-mini" type="button">💾 Salvar</button>
+              </div>
+            </section>
+
+            <!-- Right: Selected Scene Editor -->
+            <section class="panel-section video-side-col">
+              <div class="section-header">
+                <h2>Cena Selecionada</h2>
+                <span id="selectedClipTag" class="muted-text">Nenhuma</span>
+              </div>
+              <div id="clipEditorBody" class="stack-form">
+                <div>
+                  <label class="field-label" for="clipHeadlineInput">Título na Tela</label>
+                  <input id="clipHeadlineInput" class="input-field" type="text" placeholder="Título animado" disabled />
+                </div>
+                <div>
+                  <label class="field-label" for="clipSubheadlineInput">Subtítulo</label>
+                  <input id="clipSubheadlineInput" class="input-field" type="text" placeholder="Subtítulo" disabled />
+                </div>
+                <div class="grid-3">
+                  <div>
+                    <label class="field-label" for="clipDurationInput">Dur. (s)</label>
+                    <input id="clipDurationInput" class="input-field" type="number" min="1" max="30" step="0.5" disabled />
+                  </div>
+                  <div>
+                    <label class="field-label" for="clipSpeedInput">Vel.</label>
+                    <select id="clipSpeedInput" class="input-field" disabled>
+                      <option value="0.75">0.75x</option>
+                      <option value="1">1.0x</option>
+                      <option value="1.25">1.25x</option>
+                      <option value="1.5">1.5x</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="clipTransitionInput">Transição</label>
+                    <select id="clipTransitionInput" class="input-field" disabled>
+                      <option value="fade">Fade</option>
+                      <option value="slide_left">Slide</option>
+                      <option value="zoom_blur">Zoom</option>
+                      <option value="wipe_diagonal">Wipe</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="field-label" for="clipTextInput">Narração da Cena (PT-BR)</label>
+                  <textarea id="clipTextInput" class="input-field" rows="3" placeholder="Texto que a voz vai falar..." disabled></textarea>
+                </div>
+                <div class="row-gap">
+                  <button id="reRecordSceneVoiceBtn" class="btn-secondary" type="button" disabled>🎙 Regravar Voz</button>
+                  <button id="regenSingleSceneVisualBtn" class="btn-mini" type="button" disabled>✨ Nova Cena IA</button>
+                  <button id="deleteSceneBtn" class="btn-danger" type="button" disabled>Excluir</button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel-section timeline-panel">
+            <div class="section-header">
+              <h2>Linha do Tempo Multi-Trilha</h2>
+              <button id="addVideoSceneBtn" class="btn-mini" type="button">+ Adicionar Cena</button>
+            </div>
+            <div id="timelineTracks" class="timeline-tracks"></div>
+          </section>
+        </div>
+      </main>
+
+      <!-- VIEW 4: ASSET LIBRARY -->
+      <main id="view-assets" class="view-pane">
+        <div class="dash-scroll">
+          <section class="dash-section">
+            <div class="section-header">
+              <h2>Biblioteca de Arquivos & Ativos</h2>
+              <div class="row-gap">
+                <select id="assetFilterSelect" class="select-compact">
+                  <option value="">Todos</option>
+                  <option value="upload">Uploads</option>
+                  <option value="generated_image">Gerados por IA</option>
+                  <option value="mask">Máscaras</option>
+                  <option value="audio">Áudios / Narrações</option>
+                  <option value="video">Vídeos MP4</option>
+                </select>
+                <button id="libraryUploadBtn" class="btn-primary" type="button">+ Enviar Imagem</button>
+                <input id="libraryFileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+              </div>
+            </div>
+            <div id="assetsGrid" class="assets-grid"></div>
+          </section>
+        </div>
+      </main>
+
+      <!-- VIEW 5: PROVIDERS & USAGE -->
+      <main id="view-providers" class="view-pane">
+        <div class="dash-scroll">
+          <section class="dash-section">
+            <div class="section-header">
+              <h2>Provedores de IA & Capacidades Reais</h2>
+              <button id="refreshProvidersBtn" class="btn-secondary" type="button">Atualizar Status</button>
+            </div>
+            <p class="muted-text">
+              Por segurança, todas as chaves de API permanecem exclusivamente no arquivo <code>.env</code> do backend e nunca são enviadas ao navegador.
+            </p>
+            <div id="providersMatrix" class="providers-grid"></div>
+          </section>
+
+          <section class="dash-section">
+            <div class="section-header">
+              <h2>Consumo, Cotas & Monitoramento</h2>
+            </div>
+            <div id="metricsStrip" class="metrics-strip"></div>
+          </section>
+
+          <section class="dash-section">
+            <div class="section-header">
+              <h2>Tokens do Antigravity Worker Bridge</h2>
+            </div>
+            <div class="refine-row max-w-480">
+              <input id="newTokenName" class="input-field" type="text" placeholder="Ex: Antigravity Local Worker" />
+              <button id="createTokenBtn" class="btn-primary" type="button">Gerar Token</button>
+            </div>
+            <div id="createdTokenBanner" class="token-reveal hidden mt-8"></div>
+            <ul id="bridgeTokensList" class="compact-list mt-8"></ul>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toastArea" class="toast-area" aria-live="polite"></div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Conta KDesigner</h2>
+        <button id="closeAuthModal" class="btn-icon" type="button">✕</button>
+      </div>
+      <p class="modal-subtitle">
+        Acesse seu workspace privado para salvar projetos, ativos, versões e histórico do Agente Diretor.
+      </p>
+      <button id="demoLoginBtn" class="btn-generate" type="button">
+        ⚡ Entrar no Workspace Studio (Demo)
+      </button>
+      <div class="modal-divider"><span>ou use sua conta</span></div>
+      <form id="authForm" class="stack-form">
+        <div id="authNameRow" class="hidden">
+          <label class="field-label" for="authName">Nome</label>
+          <input id="authName" class="input-field" type="text" placeholder="Seu nome" />
+        </div>
+        <div>
+          <label class="field-label" for="authEmail">E-mail</label>
+          <input id="authEmail" class="input-field" type="email" required placeholder="voce@empresa.com" />
+        </div>
+        <div>
+          <label class="field-label" for="authPassword">Senha</label>
+          <input id="authPassword" class="input-field" type="password" required minlength="8" placeholder="Mínimo 8 caracteres" />
+        </div>
+        <div id="authError" class="error-banner hidden"></div>
+        <div class="modal-actions">
+          <button id="toggleAuthModeBtn" class="btn-ghost" type="button">Criar nova conta</button>
+          <button id="authSubmitBtn" class="btn-primary" type="submit">Entrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./js/kdesigner-studio.js" defer></script>
+</body>
+</html>

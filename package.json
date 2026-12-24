@@ -1,0 +1,25 @@
+{
+  "name": "kdesigner",
+  "version": "1.0.0",
+  "description": "KDesigner — AI Creative Design Studio connected to Antigravity for generating editable cards, sports art, flyers, and social media visuals.",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node src/db/cli.js migrate",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "keywords": [
+    "design",
+    "ai-design",
+    "antigravity",
+    "canvas",
+    "svg",
+    "cards"
+  ],
+  "license": "MIT"
+}
